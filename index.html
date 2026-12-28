@@ -4,31 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkyCast - Météo en direct</title>
+    <meta name="description" content="SkyCast donne la météo en direct d'une ville : température, vent, humidité, courbe de la journée et prévisions sur cinq jours.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="meteo-style.css">
 </head>
-<body>
+<body class="clair">
 
-    <div class="weather-container">
-        <h1>SkyCast Météo</h1>
-        
+    <header class="entete">
+        <h1>SkyCast</h1>
+
         <!-- Barre de recherche -->
-        <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Entrez une ville (ex: Kinshasa, Paris)...">
-            <button id="searchBtn">Rechercher</button>
-        </div>
+        <form id="searchForm" class="search-box">
+            <input type="text" id="cityInput" placeholder="Entrez une ville" aria-label="Nom de la ville">
+            <button type="submit" id="searchBtn">Rechercher</button>
+        </form>
+    </header>
 
-        <!-- Zone d'état -->
-        <div id="statusMessage" class="status"></div>
+    <!-- Zone d'état -->
+    <p id="statusMessage" class="status" aria-live="polite"></p>
 
-        <!-- Carte de résultat météo -->
-        <div id="tempResult" class="temp-card hidden">
-            <h2 id="cityName">-</h2>
-            <div class="temp-display">
-                <span id="tempValue">--</span>°C
+    <!-- Résultat météo -->
+    <main id="tempResult" class="hidden">
+
+        <div class="infos">
+            <div>
+                <h2 id="cityName">-</h2>
+                <p id="cityDetails">-</p>
+                <div class="temp-display"><span id="tempValue">--</span>°</div>
+                <p id="weatherDesc" class="desc">-</p>
             </div>
-            <p id="weatherDesc" class="desc">-</p>
+
+            <dl class="details">
+                <div>
+                    <dt>Ressenti</dt>
+                    <dd><span id="ressenti">--</span>°</dd>
+                </div>
+                <div>
+                    <dt>Humidité</dt>
+                    <dd><span id="humidite">--</span> %</dd>
+                </div>
+                <div>
+                    <dt>Vent</dt>
+                    <dd><span id="vent">--</span> km/h</dd>
+                </div>
+                <div>
+                    <dt>Risque de pluie</dt>
+                    <dd><span id="risquePluie">--</span> %</dd>
+                </div>
+            </dl>
         </div>
-    </div>
+
+        <!-- Courbe de la journée -->
+        <section class="horizon" aria-label="Températures de la journée">
+
+            <!-- Soleil, nuages, pluie... le CSS affiche ce qu'il faut -->
+            <svg id="dessin" class="dessin" viewBox="0 0 360 300" aria-hidden="true">
+                <g class="etoiles">
+                    <circle cx="30" cy="60" r="3"/>
+                    <circle cx="70" cy="20" r="2"/>
+                    <circle cx="92" cy="104" r="2"/>
+                    <circle cx="150" cy="58" r="3"/>
+                    <circle cx="268" cy="40" r="3"/>
+                    <circle cx="322" cy="112" r="2"/>
+                </g>
+                <circle class="astre" cx="180" cy="210" r="84"/>
+                <g class="nuages">
+                    <path class="nuage-fond" d="M206 104a24 24 0 0 1 2-48a38 38 0 0 1 72-10a30 30 0 0 1 42 26a16 16 0 0 1-3 32Z"/>
+                    <path class="nuage-devant" d="M46 142a31 31 0 0 1 4-62a50 50 0 0 1 95-14a40 40 0 0 1 56 36a20 20 0 0 1-4 40Z"/>
+                </g>
+                <path class="gouttes" d="M74 160l-10 28M112 160l-18 50M150 160l-10 28M188 160l-18 50M236 122l-10 28M270 122l-18 50M304 122l-10 28"/>
+                <path class="eclair" d="M150 128L112 186h30l-16 52 62-72h-32l22-38Z"/>
+                <g class="flocons">
+                    <circle cx="70" cy="168" r="6"/>
+                    <circle cx="108" cy="190" r="5"/>
+                    <circle cx="144" cy="164" r="6"/>
+                    <circle cx="182" cy="186" r="5"/>
+                    <circle cx="226" cy="130" r="5"/>
+                    <circle cx="258" cy="160" r="6"/>
+                    <circle cx="298" cy="134" r="5"/>
+                </g>
+                <g class="brume">
+                    <rect x="20" y="92" width="220" height="16" rx="8"/>
+                    <rect x="110" y="122" width="240" height="16" rx="8"/>
+                    <rect x="0" y="152" width="260" height="16" rx="8"/>
+                    <rect x="70" y="182" width="270" height="16" rx="8"/>
+                </g>
+            </svg>
+
+            <!-- Le sol : les points sont calculés dans meteo.js -->
+            <svg class="courbe" viewBox="0 0 100 170" preserveAspectRatio="none" aria-hidden="true">
+                <polygon id="courbe" points=""/>
+            </svg>
+
+            <div id="heures"></div>
+        </section>
+
+        <!-- Cinq prochains jours -->
+        <section id="jours" class="jours" aria-label="Cinq prochains jours"></section>
+    </main>
+
+    <footer>
+        Données météo : <a href="https://open-meteo.com/">Open-Meteo</a>
+    </footer>
 
     <script src="meteo.js"></script>
 </body>
